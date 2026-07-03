@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HoopDB — Basketball Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+
+        
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-basketball"></i></div>
+                <div>
+                    <div class="logo-title">HoopDB</div>
+                    <div class="logo-sub">League Management</div>
+                </div>
+            </div>
+
+            <div class="nav-section-label">MAIN</div>
+            <ul class="nav-list">
+                <li><a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+                </a></li>
+                <li><a href="#" class="nav-item" data-view="players">
+                    <i class="fa-solid fa-person-running"></i><span>Players</span>
+                </a></li>
+                <li><a href="#" class="nav-item" data-view="teams">
+                    <i class="fa-solid fa-shield-halved"></i><span>Teams</span>
+                </a></li>
+                <li><a href="#" class="nav-item" data-view="coaches">
+                    <i class="fa-solid fa-user-tie"></i><span>Coaches</span>
+                </a></li>
+                <li><a href="#" class="nav-item" data-view="matches">
+                    <i class="fa-solid fa-whistle"></i><span>Matches</span>
+                </a></li>
+            </ul>
+
+            <div class="nav-section-label">ANALYTICS</div>
+            <ul class="nav-list">
+                <li><a href="#" class="nav-item" data-view="standings">
+                    <i class="fa-solid fa-ranking-star"></i><span>Standings</span>
+                </a></li>
+                <li><a href="#" class="nav-item" data-view="reports">
+                    <i class="fa-solid fa-chart-bar"></i><span>Reports</span>
+                </a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="db-status" id="db-status">
+                    <span class="dot dot-ok"></span> Oracle Connected
+                </div>
+            </div>
+        </nav>
+
+        
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Overview of the basketball league</p>
+                </div>
+                <div class="topbar-right" id="topbar-actions"></div>
+            </header>
+
+            <div class="page-content" id="page-content">
+                <div class="spinner-wrap"><i class="fa-solid fa-spinner fa-spin fa-2x"></i></div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New</h2>
+                <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <form id="modal-form">
+                <div id="modal-fields"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" id="modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-primary" id="modal-submit">
+                        <i class="fa-solid fa-floppy-disk"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
